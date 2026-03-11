@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — દ્વારકેશ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #C8102E; --crimson-dark: #8B0B1F; --crimson-light: rgba(200,16,46,0.08);
+            --gold: #D4A843; --gold-light: #F0C96A;
+            --ink: #0C0809; --ink-soft: #1A1015;
+            --cream: #FDF8F0; --cream-warm: #FAF3E8;
+            --text: #1E1118; --muted: #7A6270;
+            --sidebar-w: 240px;
+            --r: 12px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; background: #F4EFE9; color: var(--text); display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-w); background: var(--ink);
+            display: flex; flex-direction: column;
+            position: fixed; top:0; left:0; bottom:0; z-index: 100;
+            border-right: 1px solid rgba(212,168,67,0.1);
+        }
+        .sidebar::before {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+            background: radial-gradient(ellipse at 50% 100%, rgba(200,16,46,0.15), transparent 60%);
+            pointer-events: none;
+        }
+        .sidebar-header {
+            padding: 28px 20px; border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .s-logo {
+            width: 40px; height: 40px; min-width: 40px;
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Tiro Devanagari Hindi', serif; color: #fff; font-size: 1.15rem; font-weight: 700;
+            box-shadow: 0 4px 14px rgba(200,16,46,0.3);
+        }
+        .s-title { font-size: 0.88rem; color: #fff; font-weight: 600; line-height: 1.3; }
+        .s-sub { font-size: 0.68rem; color: rgba(255,255,255,0.35); }
+
+        .sidebar-nav { flex: 1; padding: 20px 12px; }
+        .nav-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.25); padding: 8px 10px 6px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+            border-radius: 8px; color: rgba(255,255,255,0.55); font-size: 0.88rem;
+            transition: 0.25s; text-decoration: none; margin-bottom: 2px;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-item.active { background: rgba(200,16,46,0.2); color: #fff; font-weight: 600; }
+        .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+        .sidebar-footer {
+            padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .logout-btn {
+            display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+            border-radius: 8px; color: rgba(255,255,255,0.45); font-size: 0.88rem;
+            transition: 0.25s; text-decoration: none; width: 100%;
+            background: none; border: none; cursor: pointer; font-family: 'Outfit', sans-serif;
+        }
+        .logout-btn:hover { background: rgba(200,16,46,0.15); color: #FF8888; }
+
+        /* MAIN */
+        .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* TOP BAR */
+        .topbar {
+            background: var(--cream); border-bottom: 1px solid rgba(0,0,0,0.07);
+            padding: 0 32px; height: 68px; display: flex; align-items: center;
+            justify-content: space-between; position: sticky; top: 0; z-index: 50;
+        }
+        .topbar h1 { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1.3rem; color: var(--ink); }
+        .topbar-right { display: flex; align-items: center; gap: 12px; }
+        .admin-badge {
+            background: rgba(200,16,46,0.08); color: var(--crimson);
+            border: 1px solid rgba(200,16,46,0.15); border-radius: 50px;
+            padding: 6px 14px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        /* CONTENT */
+        .content { padding: 32px; flex: 1; }
+
+        /* STAT CARDS */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
+        .stat-card {
+            background: #fff; border-radius: var(--r);
+            padding: 24px 22px; box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+            border: 1.5px solid rgba(0,0,0,0.05);
+            display: flex; align-items: flex-start; gap: 16px; transition: 0.25s;
+        }
+        .stat-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.09); transform: translateY(-2px); }
+        .stat-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+        }
+        .stat-icon.red { background: rgba(200,16,46,0.1); }
+        .stat-icon.gold { background: rgba(212,168,67,0.12); }
+        .stat-icon.green { background: rgba(16,185,129,0.1); }
+        .stat-icon.blue { background: rgba(59,130,246,0.1); }
+        .stat-info {}
+        .stat-val { font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1; }
+        .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-weight: 400; }
+
+        /* FILTERS */
+        .filters-bar {
+            background: #fff; border-radius: var(--r); padding: 18px 20px;
+            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1.5px solid rgba(0,0,0,0.05);
+        }
+        .filter-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+        .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 7px 16px; border-radius: 50px; border: 1.5px solid rgba(0,0,0,0.1);
+            background: transparent; font-family: 'Outfit', sans-serif; font-size: 0.82rem;
+            font-weight: 500; color: var(--muted); cursor: pointer; transition: 0.25s;
+        }
+        .filter-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+        .filter-btn.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+        .search-input {
+            flex: 1; min-width: 200px; padding: 8px 16px;
+            border: 1.5px solid rgba(0,0,0,0.09); border-radius: 8px;
+            font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--text);
+            background: #F9F6F2; outline: none; transition: 0.25s;
+        }
+        .search-input:focus { border-color: var(--crimson); background: #fff; box-shadow: 0 0 0 3px rgba(200,16,46,0.07); }
+
+        /* TABLE */
+        .table-card {
+            background: #fff; border-radius: var(--r);
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05); overflow: hidden;
+            border: 1.5px solid rgba(0,0,0,0.05);
+        }
+        .table-header {
+            padding: 18px 22px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .table-header h2 { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1.1rem; }
+        .count-badge {
+            background: rgba(200,16,46,0.08); color: var(--crimson);
+            border-radius: 50px; padding: 3px 12px; font-size: 0.78rem; font-weight: 700;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        thead tr { background: #F9F6F2; }
+        th {
+            padding: 12px 18px; text-align: left;
+            font-size: 0.72rem; font-weight: 700; color: var(--muted);
+            text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        td {
+            padding: 14px 18px; font-size: 0.88rem; color: var(--text);
+            border-bottom: 1px solid rgba(0,0,0,0.04); vertical-align: middle;
+        }
+        tr:last-child td { border-bottom: none; }
+        tbody tr { transition: background 0.2s; }
+        tbody tr:hover { background: #FDF8F0; }
+
+        .name-cell { font-weight: 600; }
+        .phone-cell { font-family: monospace; font-size: 0.9rem; color: var(--crimson); }
+        .date-cell { color: var(--muted); font-size: 0.82rem; }
+        .loan-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+            background: rgba(59,130,246,0.08); color: #2563EB; border: 1px solid rgba(59,130,246,0.15);
+        }
+        .message-cell { color: var(--muted); font-size: 0.82rem; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 50px;
+            font-size: 0.74rem; font-weight: 700;
+        }
+        .status-badge.new    { background: rgba(200,16,46,0.08); color: var(--crimson); border: 1px solid rgba(200,16,46,0.15); }
+        .status-badge.done   { background: rgba(16,185,129,0.1); color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+        .status-badge.follow { background: rgba(212,168,67,0.12); color: #B45309; border: 1px solid rgba(212,168,67,0.25); }
+
+        /* Actions */
+        .actions-cell { display: flex; align-items: center; gap: 8px; }
+        .action-form { display: inline; }
+        .status-select {
+            padding: 5px 10px; border-radius: 7px;
+            border: 1.5px solid rgba(0,0,0,0.1); font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem; color: var(--text); background: #F9F6F2; outline: none; cursor: pointer;
+            transition: 0.2s;
+        }
+        .status-select:focus { border-color: var(--crimson); }
+        .btn-save {
+            padding: 5px 14px; background: var(--crimson); color: #fff;
+            border: none; border-radius: 7px; font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.25s;
+        }
+        .btn-save:hover { background: var(--crimson-dark); }
+        .btn-del {
+            padding: 5px 10px; background: rgba(239,68,68,0.08); color: #DC2626;
+            border: 1px solid rgba(239,68,68,0.2); border-radius: 7px;
+            font-size: 0.8rem; cursor: pointer; transition: 0.25s; font-family: 'Outfit', sans-serif;
+        }
+        .btn-del:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
+
+        /* Empty state */
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+        .empty-state .emoji { font-size: 3rem; margin-bottom: 12px; display: block; }
+        .empty-state p { font-size: 1rem; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar { width: 200px; }
+            .main { margin-left: 200px; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; }
+            .content { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="s-logo">દ</div>
+        <div>
+            <div class="s-title">Admin Panel</div>
+            <div class="s-sub">દ્વારકેશ</div>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Menu</div>
+        <a href="/admin" class="nav-item active">
+            <span class="nav-icon">📋</span> Enquiries
+        </a>
+        <a href="/" class="nav-item" target="_blank">
+            <span class="nav-icon">🌐</span> Website
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <form method="POST" action="/admin/logout">
+            <button type="submit" class="logout-btn">
+                <span class="nav-icon">🚪</span> Logout
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <h1>અરજી ડેશબોર્ડ</h1>
+        <div class="topbar-right">
+            <span class="admin-badge">👤 Admin</span>
+        </div>
+    </header>
+
+    <div class="content">
+        <!-- STATS -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon red">📥</div>
+                <div class="stat-info">
+                    <div class="stat-val">{{ total }}</div>
+                    <div class="stat-lbl">કુલ અરજી</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon gold">🆕</div>
+                <div class="stat-info">
+                    <div class="stat-val">{{ new_count }}</div>
+                    <div class="stat-lbl">નવી અરજી</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-info">
+                    <div class="stat-val">{{ done_count }}</div>
+                    <div class="stat-lbl">પૂર્ણ</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">📊</div>
+                <div class="stat-info">
+                    <div class="stat-val">{{ total - new_count - done_count }}</div>
+                    <div class="stat-lbl">ફૉલો-અપ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <form method="GET" action="/admin">
+            <div class="filters-bar">
+                <span class="filter-label">ફિલ્ટર:</span>
+                <div class="filter-group">
+                    <button type="submit" name="status" value="" class="filter-btn {% if not status_filter %}active{% endif %}">બધી</button>
+                    <button type="submit" name="status" value="નવી" class="filter-btn {% if status_filter == 'નવી' %}active{% endif %}">નવી</button>
+                    <button type="submit" name="status" value="ફૉલો-અપ" class="filter-btn {% if status_filter == 'ફૉલો-અપ' %}active{% endif %}">ફૉલો-અપ</button>
+                    <button type="submit" name="status" value="પૂર્ણ" class="filter-btn {% if status_filter == 'પૂર્ણ' %}active{% endif %}">પૂર્ણ</button>
+                </div>
+                <input type="text" name="search" class="search-input" placeholder="🔍  નામ, ફોન, લોન... શોધો" value="{{ search }}">
+            </div>
+        </form>
+
+        <!-- TABLE -->
+        <div class="table-card">
+            <div class="table-header">
+                <h2>અરજી યાદી</h2>
+                <span class="count-badge">{{ enquiries|length }} રેકોર્ડ</span>
+            </div>
+
+            {% if enquiries %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>નામ</th>
+                        <th>ફોન</th>
+                        <th>લોન પ્રકાર</th>
+                        <th>સંદેશ</th>
+                        <th>તારીખ</th>
+                        <th>સ્ટૅટસ</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in enquiries %}
+                    <tr>
+                        <td style="color:var(--muted);font-size:0.8rem;">{{ e['id'] }}</td>
+                        <td class="name-cell">{{ e['name'] }}</td>
+                        <td class="phone-cell">
+                            <a href="tel:{{ e['phone'] }}" style="color:var(--crimson);text-decoration:none;">{{ e['phone'] }}</a>
+                        </td>
+                        <td><span class="loan-badge">{{ e['loan_type'] }}</span></td>
+                        <td class="message-cell" title="{{ e['message'] }}">{{ e['message'] or '—' }}</td>
+                        <td class="date-cell">{{ e['submitted_at'] }}</td>
+                        <td>
+                            {% if e['status'] == 'નવી' %}
+                                <span class="status-badge new">{{ e['status'] }}</span>
+                            {% elif e['status'] == 'પૂર્ણ' %}
+                                <span class="status-badge done">{{ e['status'] }}</span>
+                            {% else %}
+                                <span class="status-badge follow">{{ e['status'] }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="actions-cell">
+                                <form method="POST" action="/admin/update-status/{{ e['id'] }}" class="action-form" style="display:flex;gap:6px;align-items:center;">
+                                    <select name="status" class="status-select">
+                                        <option value="નવી"     {% if e['status']=='નવી' %}selected{% endif %}>નવી</option>
+                                        <option value="ફૉલો-અપ" {% if e['status']=='ફૉલો-અપ' %}selected{% endif %}>ફૉલો-અપ</option>
+                                        <option value="પૂર્ણ"   {% if e['status']=='પૂર્ણ' %}selected{% endif %}>પૂર્ણ</option>
+                                    </select>
+                                    <button type="submit" class="btn-save">Save</button>
+                                </form>
+                                <form method="POST" action="/admin/delete/{{ e['id'] }}" class="action-form" onsubmit="return confirm('Delete this enquiry?')">
+                                    <button type="submit" class="btn-del">🗑</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <span class="emoji">📭</span>
+                <p>કોઈ અરજી મળી નથી.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

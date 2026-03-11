@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}EMI કેલ્ક્યુલેટર - દ્વારકેશ લોન કન્સલ્ટન્સી{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+        <div class="section-badge">કેલ્ક્યુલેટર</div>
+        <h1>EMI કેલ્ક્યુલેટર</h1>
+        <p>તમારી EMI ગણો — સૂઝ સાથે</p>
+    </div>
+</section>
+
+<section class="calc-section">
+    <div class="calc-container">
+        <div class="calc-card">
+            <div class="calc-inputs">
+                <h2>વિગત દાખલ કરો</h2>
+
+                <div class="calc-group">
+                    <label>લોન રકમ (₹)</label>
+                    <div class="range-wrap">
+                        <input type="range" id="amount" min="50000" max="5000000" step="10000" value="500000" oninput="calcEMI()">
+                        <div class="range-val">₹ <span id="amountVal">5,00,000</span></div>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label>વ્યાજ દર (% પ્રતિ વર્ષ)</label>
+                    <div class="range-wrap">
+                        <input type="range" id="rate" min="6" max="24" step="0.5" value="10" oninput="calcEMI()">
+                        <div class="range-val"><span id="rateVal">10</span> %</div>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label>મુદ્દત (વર્ષ)</label>
+                    <div class="range-wrap">
+                        <input type="range" id="tenure" min="1" max="20" step="1" value="5" oninput="calcEMI()">
+                        <div class="range-val"><span id="tenureVal">5</span> વર્ષ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-results">
+                <h2>તમારી EMI</h2>
+                <div class="emi-display">
+                    <div class="emi-main">
+                        <div class="emi-label">માસિક EMI</div>
+                        <div class="emi-amount">₹ <span id="emiResult">10,607</span></div>
+                    </div>
+                </div>
+                <div class="emi-breakdown">
+                    <div class="breakdown-row">
+                        <span>કુલ ચૂકવણી</span>
+                        <span id="totalPayment">₹ 6,36,420</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>કુલ વ્યાજ</span>
+                        <span id="totalInterest" class="highlight-red">₹ 1,36,420</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>મૂળ રકમ</span>
+                        <span id="principal">₹ 5,00,000</span>
+                    </div>
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="pie-container">
+                    <svg viewBox="0 0 100 100" class="pie-chart" id="pieChart">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#e8e8e8" stroke-width="20"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#D40000" stroke-width="20"
+                            stroke-dasharray="0 251.2" stroke-dashoffset="62.8"
+                            id="interestArc" style="transition: stroke-dasharray 0.5s;"/>
+                    </svg>
+                    <div class="pie-legend">
+                        <div class="legend-dot red"></div><span>વ્યાજ</span>
+                        <div class="legend-dot grey"></div><span>મૂળ</span>
+                    </div>
+                </div>
+
+                <a href="/contact" class="btn-primary full mt">📞 અત્યારે અરજી કરો</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function calcEMI() {
+    const P = parseFloat(document.getElementById('amount').value);
+    const annualRate = parseFloat(document.getElementById('rate').value);
+    const years = parseFloat(document.getElementById('tenure').value);
+
+    document.getElementById('amountVal').textContent = formatNum(P);
+    document.getElementById('rateVal').textContent = annualRate;
+    document.getElementById('tenureVal').textContent = years;
+    document.getElementById('principal').textContent = '₹ ' + formatNum(P);
+
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+    const emi = P * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
+    const totalPay = emi * n;
+    const totalInt = totalPay - P;
+
+    document.getElementById('emiResult').textContent = formatNum(Math.round(emi));
+    document.getElementById('totalPayment').textContent = '₹ ' + formatNum(Math.round(totalPay));
+    document.getElementById('totalInterest').textContent = '₹ ' + formatNum(Math.round(totalInt));
+
+    // Update pie chart
+    const intPct = (totalInt / totalPay) * 251.2;
+    document.getElementById('interestArc').setAttribute('stroke-dasharray', `${intPct} ${251.2 - intPct}`);
+}
+
+function formatNum(n) {
+    return n.toLocaleString('en-IN');
+}
+
+calcEMI();
+</script>
+{% endblock %}

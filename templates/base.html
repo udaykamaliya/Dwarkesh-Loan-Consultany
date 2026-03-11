@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}દ્વારકેશ લોન કન્સલ્ટન્સી{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Nunito+Sans:wght@300;400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Top Announcement Bar -->
+<div class="topbar">
+    <div class="topbar-inner">
+        <div class="topbar-left">
+            <div class="topbar-item">
+                <span>📍</span> ઘોઘા રોડ, ફાતિમા સ્કૂલ સામે
+            </div>
+            <div class="topbar-item">
+                <span>📞</span> <a href="tel:7069488627" style="color:inherit;">7069488627</a>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <a href="/contact">ફ્રી કન્સલ્ટેશન →</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">
+            <div class="logo-icon">દ</div>
+            <div class="logo-text">
+                <span class="logo-main">દ્વારકેશ</span>
+                <span class="logo-sub">લોન કન્સલ્ટન્સી</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">હોમ</a></li>
+            <li><a href="/services" class="nav-link {% if request.path == '/services' %}active{% endif %}">સેવાઓ</a></li>
+            <li><a href="/emi-calculator" class="nav-link {% if request.path == '/emi-calculator' %}active{% endif %}">EMI કેલ્ક્યુલેટર</a></li>
+            <li><a href="/contact" class="nav-cta {% if request.path == '/contact' %}active{% endif %}">સંપર્ક કરો</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="/">🏠 હોમ</a>
+        <a href="/services">📋 સેવાઓ</a>
+        <a href="/emi-calculator">🧮 EMI કેલ્ક્યુલેટર</a>
+        <a href="/contact">📞 સંપર્ક કરો</a>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <div class="footer-logo"><span>દ્વારકેશ</span> લોન કન્સલ્ટન્સી</div>
+            <p class="footer-tagline">લોન તમારી કરી દેવવાની જવાબદારી અમારી. ઝડપી, સહેલી અને ભરોસાપાત્ર સેવા.</p>
+        </div>
+        <div class="footer-links">
+            <h4>ઝડપી લિંક</h4>
+            <a href="/">હોમ</a>
+            <a href="/services">અમારી સેવાઓ</a>
+            <a href="/emi-calculator">EMI કેલ્ક્યુલેટર</a>
+            <a href="/contact">સંપર્ક</a>
+        </div>
+        <div class="footer-contact">
+            <h4>સંપર્ક</h4>
+            <div class="footer-info">
+                <span class="icon">📍</span>
+                <span>ઘોઘા રોડ, ફાતિમા સ્કૂલ સામે</span>
+            </div>
+            <div class="footer-info">
+                <span class="icon">📞</span>
+                <a href="tel:7069488627">7069488627</a>
+            </div>
+            <div class="footer-info">
+                <span class="icon">⏰</span>
+                <span>સોમ–શનિ: સ. 9 — સા. 7</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 દ્વારકેશ લોન કન્સલ્ટન્સી. સર્વ હક્કો સુરક્ષિત.</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

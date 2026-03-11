@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}દ્વારકેશ લોન કન્સલ્ટન્સી - હોમ{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-shape shape1"></div>
+        <div class="hero-shape shape2"></div>
+        <div class="hero-shape shape3"></div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-left">
+            <div class="hero-badge">વિશ્વસનીય લોન સેવા</div>
+            <h1 class="hero-title">
+                <span class="title-line">તમારા સ્વપ્નને</span>
+                <span class="title-line highlight">સાકાર કરો</span>
+                <span class="title-line">અમારી સાથે</span>
+            </h1>
+            <p class="hero-subtitle">લોન તમારી કરી દેવવાની જવાબદારી અમારી — ઝડપી, સહેલી અને ભરોસાપાત્ર લોન સેવા</p>
+            <div class="hero-actions">
+                <a href="/contact" class="btn-primary">અત્યારે અરજી કરો</a>
+                <a href="/emi-calculator" class="btn-outline light">EMI જાણો →</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">સંતુષ્ટ ગ્રાહક</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-num">5+</div>
+                    <div class="stat-label">વર્ષનો અનુભવ</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-num">5</div>
+                    <div class="stat-label">લોન પ્રકાર</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="hero-card-title">🏦 અમારી લોન સ્કીમ</div>
+                <div class="hero-loan-list">
+                    <div class="hero-loan-item">
+                        <div class="hero-loan-name"><span class="hero-loan-icon">💳</span> પર્સનલ લોન</div>
+                        <div class="hero-loan-rate">ઓછા %</div>
+                    </div>
+                    <div class="hero-loan-item">
+                        <div class="hero-loan-name"><span class="hero-loan-icon">🥇</span> ગોલ્ડ લોન</div>
+                        <div class="hero-loan-rate">24 કલાક</div>
+                    </div>
+                    <div class="hero-loan-item">
+                        <div class="hero-loan-name"><span class="hero-loan-icon">🏠</span> મૉર્ગેજ લોન</div>
+                        <div class="hero-loan-rate">ઊંચી રકમ</div>
+                    </div>
+                    <div class="hero-loan-item">
+                        <div class="hero-loan-name"><span class="hero-loan-icon">🚗</span> કાર લોન</div>
+                        <div class="hero-loan-rate">સહેલી EMI</div>
+                    </div>
+                    <div class="hero-loan-item">
+                        <div class="hero-loan-name"><span class="hero-loan-icon">🏡</span> હોમ લોન</div>
+                        <div class="hero-loan-rate">20 વર્ષ</div>
+                    </div>
+                </div>
+                <div class="hero-card-footer">
+                    <p>ફ્રી કન્સલ્ટેશન ઉપલબ્ધ</p>
+                    <a href="tel:7069488627" class="btn-primary full">📞 7069488627</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>નીચે સ્ક્રોલ કરો</span>
+    </div>
+</section>
+
+<!-- Loan Types Section -->
+<section class="loans-section">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-badge">અમારી સેવાઓ</div>
+            <h2 class="section-title">કઈ લોન જોઈએ છે?</h2>
+            <p class="section-sub">તમારી જરૂરિયાત મુજબ સૌથી સારી લોન પ્રાપ્ત કરો</p>
+        </div>
+        <div class="loans-grid">
+            <div class="loan-card" data-delay="0">
+                <div class="loan-icon">💳</div>
+                <h3>પર્સનલ લોન</h3>
+                <p>વ્યક્તિગત જરૂરિયાત માટે ઝડપી અને સહેલી લોન</p>
+                <div class="loan-tag">ઓછા વ્યાજ દરે</div>
+            </div>
+            <div class="loan-card" data-delay="100">
+                <div class="loan-icon">🥇</div>
+                <h3>ગોલ્ડ લોન</h3>
+                <p>સોના પર ઝડપી લોન — ઓછા ડૉક્યુમેન્ટ, વધુ રકમ</p>
+                <div class="loan-tag">24 કલાકમાં</div>
+            </div>
+            <div class="loan-card" data-delay="200">
+                <div class="loan-icon">🏠</div>
+                <h3>મૉર્ગેજ લોન</h3>
+                <p>મિલ્કત ગીરો મૂકી મોટી રકમ મેળવો</p>
+                <div class="loan-tag">ઊંચી રકમ</div>
+            </div>
+            <div class="loan-card" data-delay="300">
+                <div class="loan-icon">🚗</div>
+                <h3>કાર લોન</h3>
+                <p>તમારી મનગમતી ગાડી ઘરે લઈ જાઓ</p>
+                <div class="loan-tag">સહેલી EMI</div>
+            </div>
+            <div class="loan-card" data-delay="400">
+                <div class="loan-icon">🏡</div>
+                <h3>હોમ લોન</h3>
+                <p>તમારા સ્વપ્નનું ઘર — અમારી સાથે શક્ય</p>
+                <div class="loan-tag">લાંબી મુદ્દત</div>
+            </div>
+        </div>
+        <div class="loans-cta">
+            <a href="/services" class="btn-primary">બધી સેવાઓ જુઓ →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="why-bg"></div>
+    <div class="section-container">
+        <div class="section-header light">
+            <div class="section-badge light">શા માટે અમે?</div>
+            <h2 class="section-title">અમારી વિશેષતા</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">⚡</div>
+                <h3>ઝડપી પ્રોસેસિંગ</h3>
+                <p>ઓછામાં ઓછા સમયમાં તમારી લોન મંજૂર — કોઈ રાહ નહીં</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">📄</div>
+                <h3>ઓછા ડૉક્યુમેન્ટ</h3>
+                <p>ફક્ત જરૂરી કાગળો — ઝઝૂમ વગર, ઝડપથી</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">💰</div>
+                <h3>ઓછો વ્યાજ દર</h3>
+                <p>સ્પર્ધાત્મક વ્યાજ દરે બૅન્કો સાથે સૌથી સારી ઑફર</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🤝</div>
+                <h3>વ્યક્તિગત સલાહ</h3>
+                <p>તમારી સ્થિતિ મુજબ, ફ્રી, અનુકૂળ માર્ગદર્શન</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Banner Section (like Prarvi) -->
+<section class="stats-banner">
+    <div class="section-container">
+        <div class="stats-banner-grid">
+            <div class="stats-banner-item">
+                <span class="stats-icon">😊</span>
+                <div class="stats-num">500<span>+</span></div>
+                <div class="stats-lbl">સંતુષ્ટ ગ્રાહક</div>
+            </div>
+            <div class="stats-banner-item">
+                <span class="stats-icon">📁</span>
+                <div class="stats-num">800<span>+</span></div>
+                <div class="stats-lbl">મંજૂર ફાઇલ</div>
+            </div>
+            <div class="stats-banner-item">
+                <span class="stats-icon">🏦</span>
+                <div class="stats-num">15<span>+</span></div>
+                <div class="stats-lbl">બૅન્ક પાર્ટનર</div>
+            </div>
+            <div class="stats-banner-item">
+                <span class="stats-icon">⭐</span>
+                <div class="stats-num">5<span>+</span></div>
+                <div class="stats-lbl">વર્ષનો અનુભવ</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="docs-section">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-badge">ડૉક્યુમેન્ટ</div>
+            <h2 class="section-title">જરૂરી કાગળો</h2>
+            <p class="section-sub">આ ત્રણ દસ્તાવેજ તૈયાર રાખો — બસ!</p>
+        </div>
+        <div class="docs-grid">
+            <div class="doc-card">
+                <div class="doc-icon">🪪</div>
+                <h3>આધાર કાર્ડ</h3>
+                <p>ઓળખ અને સરનામાના પ્રમાણ માટે</p>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">🗂️</div>
+                <h3>પાન કાર્ડ</h3>
+                <p>આર્થિક ઓળખ માટે</p>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">🏦</div>
+                <h3>બૅન્ક સ્ટેટમેન્ટ</h3>
+                <p>છ મહિનાનો આવકનો પ્રમાણ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="cta-container">
+        <h2>આજે જ <span>શરૂ કરો</span></h2>
+        <p>ફ્રી કન્સલ્ટેશન માટે હમણાં સંપર્ક કરો</p>
+        <div class="cta-actions">
+            <a href="tel:7069488627" class="btn-primary large">📞 7069488627</a>
+            <a href="/contact" class="btn-outline light">ઑનલાઇન અરજી</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}સંપર્ક કરો - દ્વારકેશ લોન કન્સલ્ટન્સી{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+        <div class="section-badge">સંપર્ક</div>
+        <h1>અમારો સંપર્ક કરો</h1>
+        <p>ફ્રી કન્સલ્ટેશન માટે આજે જ</p>
+        <div class="breadcrumb">
+            <a href="/">હોમ</a> › <span>સંપર્ક</span>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="section-container">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="contact-info-panel">
+                <h2>અમારી વિગત</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>સરનામું</h4>
+                            <p>ઘોઘા રોડ ફાતિમા સ્કૂલ સામે</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h4>ફોન</h4>
+                            <a href="tel:7069488627">7069488627</a>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <h4>સમય</h4>
+                            <p>સોમ-શનિ: સવારે 9 — સાંજે 7</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-highlight">
+                    <p>💬 ફ્રી કન્સલ્ટેશન ઉપલબ્ધ</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-panel">
+                <h2>અરજી ફૉર્મ</h2>
+                <div id="formMessage" class="form-message" style="display:none;"></div>
+                <div class="form-group">
+                    <label>તમારું નામ *</label>
+                    <input type="text" id="name" placeholder="પૂરું નામ દાખલ કરો" required>
+                </div>
+                <div class="form-group">
+                    <label>મોબાઇલ નંબર *</label>
+                    <input type="tel" id="phone" placeholder="10 અંકનો નંબર" required>
+                </div>
+                <div class="form-group">
+                    <label>લોનનો પ્રકાર *</label>
+                    <select id="loan_type">
+                        <option value="">-- પ્રકાર પસંદ કરો --</option>
+                        <option>પર્સનલ લોન</option>
+                        <option>ગોલ્ડ લોન</option>
+                        <option>મૉર્ગેજ લોન</option>
+                        <option>કાર લોન</option>
+                        <option>હોમ લોન</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>સંદેશ</label>
+                    <textarea id="message" rows="4" placeholder="તમારી જરૂરિયાત વિશે જણાવો..."></textarea>
+                </div>
+                <button class="btn-primary full" id="submitBtn" onclick="submitForm()">
+                    અરજી મોકલો →
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function submitForm() {
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const loan_type = document.getElementById('loan_type').value;
+    const message = document.getElementById('message').value;
+
+    if (!name || !phone || !loan_type) {
+        showMessage('કૃપા કરી બધી * ફીલ્ડ ભરો.', 'error');
+        return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'મોકલી રહ્યા છીએ...';
+    btn.disabled = true;
+
+    fetch('/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&loan_type=${encodeURIComponent(loan_type)}&message=${encodeURIComponent(message)}`
+    })
+    .then(r => r.json())
+    .then(data => {
+        showMessage(data.message, 'success');
+        btn.textContent = '✓ મોકલાઈ ગયું!';
+    })
+    .catch(() => {
+        showMessage('કંઈ ખોટું થયું. ફોન પર સંપર્ક કરો.', 'error');
+        btn.textContent = 'ફરી પ્રયાસ કરો';
+        btn.disabled = false;
+    });
+}
+
+function showMessage(msg, type) {
+    const el = document.getElementById('formMessage');
+    el.textContent = msg;
+    el.className = `form-message ${type}`;
+    el.style.display = 'block';
+    el.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+</script>
+{% endblock %}
