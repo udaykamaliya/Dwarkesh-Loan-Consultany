@@ -7,7 +7,7 @@ from functools import wraps
 app = Flask(__name__)
 app.secret_key = 'dwarkesh-secret-key-2024'  # Change this in production
 
-DATABASE = 'enquiries.db'
+DATABASE = os.path.join(os.path.dirname(__file__), 'enquiries.db')
 ADMIN_USERNAME = 'admin'
 ADMIN_PASSWORD = 'dwarkesh@123'  # Change this in production
 
